@@ -1,0 +1,58 @@
+{
+    "metaDataVersion": "1.0.0",
+    "category": "com.microchip.ide.project",
+    "content": {
+        "metaDataVersion": "1.3.0",
+        "name": "com.microchip.mcu.[IDE_NAME_HERE].project.pic16f13276-spectrum-analyzer-mplab-mcc",
+        "version": " ",
+        "displayName": "",
+        "projectName": "pic16f13276-spectrum-analyzer-mplab-mcc",
+        "shortDescription": "This repository provides an MPLAB X project for a FFT Spectrum Analyzer implementation using the PIC16F13276 microcontroller.",
+        "ide": [
+            {
+                "name": "MPLAB X",
+                "semverRange": ">=6.30.0"
+            }
+        ],
+        "compiler": [
+            {
+                "name": "XC8",
+                "semverRange": "^3.10.0"
+            }
+        ],
+        "dfp": {
+            "name": "",
+            "semverRange": ""
+        },
+        "configurator": {
+            "name": "",
+            "semverRange": ""
+        },
+        "device": [
+            {
+                "metaDataVersion": "1.0.0",
+                "category": "com.microchip.portal.contentRef",
+                "content": {
+                    "metaDataVersion": "1.0.0",
+                    "category": "com.microchip.device",
+                    "name": "PIC16F13276",
+                    "versionRange": "*"
+                }
+            }
+        ],
+        "author": "Andreea Marica",
+        "peripherals": [],
+        "keywords": [],
+        "additionalData": {
+            "longDescription": {
+                "metaDataVersion": "1.0.0",
+                "category": "com.microchip.portal.fileRef",
+                "content": {
+                    "metaDataVersion": "1.0.0",
+                    "fileName": "./README.md",
+                    "mimeType": "text/markdown"
+                }
+            }
+        }
+    }
+}
