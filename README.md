@@ -76,7 +76,7 @@ The ADC converts audio signal into digital samples with a sample rate controlled
 The Frequeny Spectrum is displayed on a 16x16 WS2812 LED matrix. The CLB can control and manipulate the transmitted data through the SPI and transform it into the equivalent WS2812 data. The figure below shows the implemented solution.
 <br><img src="images/mcc_clb_circuit.png" width="800">
 
-More details about implementation are provided in [_SPI to WS2812 — Use Case for CLB Using the PIC16F13276 Microcontroller with MCC Melody_](https://github.com/microchip-pic-avr-examples/pic16f13276-spi-ws2812-mplab-mcc/tree/main). (TBD check before release)
+More details about implementation are provided in [_SPI to WS2812 — Use Case for CLB Using the PIC16F13276 Microcontroller with MCC Melody_](https://github.com/microchip-pic-avr-examples/pic16f13276-spi-ws2812-mplab-mcc/tree/main).
 
 
 ## Setup 
@@ -85,14 +85,14 @@ The following peripheral and clock configurations are set up using MPLAB® Code 
 
 1. Configurations Bits:
     - CONFIG1:
-        - External Oscillator mode selection bits: Oscillator not enabled
-        - Power-up default value for COSC bits: HFINTOSC (1 MHz)
+        - External Oscillator Selection bits: Oscillator not enabled
+        - Reset Oscillator Selection bits: HFINTOSC (1 MHz)
         <br><img src="images/mcc_config_bits_1.png" width="400">
     - CONFIG2:
-        - Brown-out reset enable bits: Brown-out reset disabled
+        - Brown-out Reset Enable bits: Brown-out reset disabled
         <br><img src="images/mcc_config_bits_2.png" width="400">
     - CONFIG3:
-        - WDT operating mode: WDT Disabled, SEN is ignored
+        - WDT Operating Mode bits: WDT Disabled, SEN is ignored
         <br><img src="images/mcc_config_bits_3.png" width="400">
 
 2. Clock Control:
@@ -135,7 +135,7 @@ The following peripheral and clock configurations are set up using MPLAB® Code 
     - TMR Dependency Selector: Timer1
     - Enable ADC: Enabled
     - Result Alignment: right
-    - Positive Input Channel: ANA1
+    - Positive Input Channel: ANB2
     - Auto-conversion Trigger Source: TMR1
     - Clock Source: FOSC
     - Clock Divider: FOSC/32
