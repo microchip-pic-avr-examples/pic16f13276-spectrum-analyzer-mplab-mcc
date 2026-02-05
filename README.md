@@ -10,7 +10,7 @@
 
 # Spectrum Analyzer Using the PIC16F13276 Microcontroller With MCC Melody
 
-This repository contains an MPLAB® X project that implements a Fast Fourier Transform (FFT) spectrum analyzer using the PIC16F13276 microcontroller. The audio input is provided from a cable jack and the frequency spectrum result is displayed on a 16x16 WS2812 LED matrix. The application translates the messages sent by the Serial Peripheral Interface (SPI) into messages intelligible by WS2812 using a Configurable Logic Block (CLB) peripheral.
+This repository contains an MPLAB® X project that implements a Fast Fourier Transform (FFT) spectrum analyzer using the PIC16F13276 microcontroller. The audio input is provided through a cable jack and the frequency spectrum result is displayed on a 16x16 WS2812 LED matrix. The application translates the messages sent by the Serial Peripheral Interface (SPI) into ones intelligible by WS2812 using a Configurable Logic Block (CLB) peripheral.
 
 
 
@@ -36,7 +36,7 @@ More details and code examples on the PIC16F13276 can be found at the following 
 
 ## Hardware Used
 
-- The [PIC16F13276 Curiosity Nano Development board](https://www.microchip.com/en-us/development-tool/EV18Z11A) is used as a test platform:
+- The [PIC16F13276 Curiosity Nano Development board](https://www.microchip.com/en-us/development-tool/EV18Z11A) below is used as a test platform:
   <br><img src="images/pic16f13276-cnano.png" width="500"> 
   
 
@@ -60,23 +60,23 @@ To program the Curiosity Nano board with this MPLAB X project, follow the steps 
 
 ## Concept
 
-The FFT is a method to decompose a signal into its frequency components. The spectrum frequency is computed using a 16-bit FFT implementation. FFT computes the frequency spectrum using 64 samples from the Analog-to-Digital Converter (ADC) as input and returns 32 complex numbers as output. To be correctly displayed, it is necessary to calculate the absolute values of the complex numbers from their real and imaginary components. For the FFT implementation, the `fix_fft` library, ported to PIC® by Simon Inns, is used. More details about `fix_fft` library are available in [Real-Time Audio Spectrum Analyser Project](https://www.waitingforfriday.com/?p=325).
+The FFT is a method to decompose a signal into its frequency components. The spectrum frequency is computed using a 16-bit FFT implementation. FFT computes the frequency spectrum using 64 samples from the Analog-to-Digital Converter (ADC) as input and returns 32 complex numbers as output. To be correctly displayed, it is necessary to calculate the absolute values of the complex numbers from their real and imaginary components. The `fix_fft` library, ported to PIC® by Simon Inns, is used for the FFT implementation. More details about the `fix_fft` library are available in the [Real-Time Audio Spectrum Analyser Project](https://www.waitingforfriday.com/?p=325).
 
 
- The final 32 values are grouped into 16 intervals corresponding to the 16 bars graph on the matrix. Amplitude values are mapped between 0 and 160. The peak value of 160 was determined experimentally by configuring the Universal Asynchronous Receiver-Transmitter (UART) peripheral in order to see the values obtained from several tests.
+ The final 32 values are grouped into 16 intervals corresponding to the 16 bars graph on the matrix. The amplitude values are mapped between 0 and 160. The peak value of 160 was determined experimentally by configuring the Universal Asynchronous Receiver-Transmitter (UART) peripheral to see the values obtained from several tests.
 
-The audio signal from cable jack is provided through the Curiosity Nano Explorer microphone amplifier (`AMP_IN input`), configured for unity gain. The `J206` jumper from `MIC CIRCUIT` must be off when connecting the audio signal. 
+The audio signal from the cable jack is provided through the Curiosity Nano Explorer microphone amplifier (`AMP_IN input`), configured for the unity gain. The `J206` jumper from the `MIC CIRCUIT` must be OFF when connecting to the audio signal. 
 <br><img src="images/schematic_amp_in_input.png" width="400">
 
-The ADC converts audio signal into digital samples with a sample rate controlled by Timer1 (TMR1). In this code example, the TMR1 period is configured to 25 μs (40 kHz), resulting in a 20 kHz maximum frequency that can be analyzed using the FFT algorithm.
+The ADC converts the audio signal into digital samples with a sample rate controlled by Timer1 (TMR1). In this code example, the TMR1 period is configured to 25 μs (40 kHz), resulting in a 20-kHz maximum frequency that can be analyzed using the FFT algorithm.
 
 
 ## Display Matrix
 
-The Frequeny Spectrum is displayed on a 16x16 WS2812 LED matrix. The CLB can control and manipulate the transmitted data through the SPI and transform it into the equivalent WS2812 data. The figure below shows the implemented solution.
+The Frequency Spectrum is displayed on a 16x16 WS2812 LED matrix. The CLB can control and manipulate the transmitted data through the SPI and transform it into equivalent WS2812 data. The figure below shows the implemented solution.
 <br><img src="images/mcc_clb_circuit.png" width="800">
 
-More details about implementation are provided in [_SPI to WS2812 — Use Case for CLB Using the PIC16F13276 Microcontroller with MCC Melody_](https://github.com/microchip-pic-avr-examples/pic16f13276-spi-ws2812-mplab-mcc/tree/main).
+More details about this implementation are provided in the [_SPI to WS2812 — Use Case for CLB Using the PIC16F13276 Microcontroller with MCC Melody_](https://github.com/microchip-pic-avr-examples/pic16f13276-spi-ws2812-mplab-mcc/tree/main).
 
 
 ## Setup 
@@ -89,10 +89,10 @@ The following peripheral and clock configurations are set up using MPLAB® Code 
         - Reset Oscillator Selection bits: HFINTOSC (1 MHz)
         <br><img src="images/mcc_config_bits_1.png" width="400">
     - CONFIG2:
-        - Brown-out Reset Enable bits: Brown-out reset disabled
+        - Brown-out Reset Enable bits: Brown-out Reset disabled
         <br><img src="images/mcc_config_bits_2.png" width="400">
     - CONFIG3:
-        - WDT Operating Mode bits: WDT Disabled, SEN is ignored
+        - WDT Operating Mode bits: WDT disabled, SEN is ignored
         <br><img src="images/mcc_config_bits_3.png" width="400">
 
 2. Clock Control:
@@ -134,7 +134,7 @@ The following peripheral and clock configurations are set up using MPLAB® Code 
 7. ADC:
     - TMR Dependency Selector: Timer1
     - Enable ADC: Enabled
-    - Result Alignment: right
+    - Result Alignment: Right
     - Positive Input Channel: ANB2
     - Auto-conversion Trigger Source: TMR1
     - Clock Source: FOSC
@@ -184,28 +184,28 @@ This example demonstrates how to implement an FFT spectrum analyzer using the PI
 
 ##  How to Program the Curiosity Nano Board
 
-This chapter demonstrates how to use the MPLAB X IDE to program a PIC® device with an `Example_Project.X`. This is applicable to other projects.
+This chapter demonstrates how to use the MPLAB X IDE to program a PIC® device with an `Example_Project.X`. This is applicable to other projects, too.
 
 1.  Connect the board to the PC.
 
 2.  Open the `Example_Project.X` project in MPLAB X IDE.
 
 3.  Set the `Example_Project.X` project as main project.
-    <br>Right click the project in the **Projects** tab and click Set as Main Project.
+    <br>Right click the project in the **Projects** tab and click **Set as Main Project**.
     <br><img src="images/Program_Set_as_Main_Project.png" width="600">
 
 4.  Clean and build the `Example_Project.X` project.
-    <br>Right click the `Example_Project.X` project and select Clean and Build.
+    <br>Right click the `Example_Project.X` project and select **Clean and Build**.
     <br><img src="images/Program_Clean_and_Build.png" width="600">
 
-5.  Select PICxxxxx Curiosity Nano in the Connected Hardware Tool section of the project settings:
-    <br>Right click the project and click Properties.
+5.  Select **PICxxxxx Curiosity Nano** under the Connected Hardware Tool section of the project settings:
+    <br>Right click the project and click **Properties**.
     <br>Click the arrow under the Connected Hardware Tool.
     <br>Select PICxxxxx Curiosity Nano (click the SN), click **Apply** and then click **OK**:
     <br><img src="images/Program_Tool_Selection.png" width="600">
 
 6.  Program the project to the board.
-    <br>Right click the project and click Make and Program Device.
+    <br>Right click the project and click **Make and Program Device**.
     <br><img src="images/Program_Make_and_Program_Device.png" width="600">
 
 <br>
